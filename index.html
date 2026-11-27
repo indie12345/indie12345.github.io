@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RRS-2012 — Rahul Raj Sharma | Embedded Engineering Leader</title>
+  <meta name="description" content="Rahul Raj Sharma leads embedded engineering at AIEQU Mobility, a Tata Motors company. Previously Infineon, Genpact, Texas Instruments and Cypress." />
+  <meta name="theme-color" content="#121316" />
+  <meta property="og:title" content="RRS-2012 — Rahul Raj Sharma" />
+  <meta property="og:description" content="Rahul Raj Sharma leads embedded engineering at AIEQU Mobility, a Tata Motors company. Previously Infineon, Genpact, Texas Instruments and Cypress." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121316'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F3E8C8' stroke-width='3.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #F1F3F5;
+      --paper: #FFFFFF;
+      --paper-alt: #F8F9FA;
+      --ink: #121316;
+      --ink-2: #3A3D45;
+      --muted: #666A73;
+      --rule: #E2E4E9;
+      --rule-strong: #121316;
+      --accent: #9B1C1C;
+      --accent-soft: rgba(155, 28, 28, 0.08);
+      --ic-fill: #FBF6E6;
+      --ic-live: #F4E6BE;
+      --frame-bg: #FFFFFF;
+      --shadow: 0 1px 2px rgba(18, 19, 22, 0.06), 0 24px 60px -28px rgba(18, 19, 22, 0.28);
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+      --cond: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+    html.dark {
+      --desk: #0A0C10;
+      --paper: #12151B;
+      --paper-alt: #181C24;
+      --ink: #F2F0EA;
+      --ink-2: #C7CAD1;
+      --muted: #8B909C;
+      --rule: #262B36;
+      --rule-strong: #E6E3DA;
+      --accent: #E05252;
+      --accent-soft: rgba(224, 82, 82, 0.14);
+      --ic-fill: #1C2029;
+      --ic-live: #28231A;
+      --frame-bg: #0F1218;
+      --shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 28px 64px -24px rgba(0, 0, 0, 0.75);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font: 400 15px/1.62 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .skip {
+      position: absolute; left: -999px; top: 10px;
+      background: var(--ink); color: var(--paper);
+      padding: 6px 12px; font-size: 12px; z-index: 50;
+    }
+    .skip:focus { left: 10px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    /* Top discreet utility bar */
+    .util-bar {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font: 500 11px/1 var(--mono);
+      color: var(--muted);
+    }
+    .util-left { display: flex; align-items: center; gap: 10px; }
+    .live-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      display: inline-block;
+    }
+    .util-actions { display: flex; align-items: center; gap: 8px; }
+    .util-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+      font: 500 11px/1 var(--mono);
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+    .util-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    /* Archival Datasheet Sheet */
+    .sheet {
+      max-width: 960px;
+      margin: 10px auto 40px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 40px 58px 24px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Masthead */
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      border-bottom: 3.5px solid var(--rule-strong);
+      padding-bottom: 14px;
+    }
+    .part-kicker {
+      font: 500 10.5px/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .part {
+      font-family: var(--cond);
+      font-weight: 700;
+      font-size: clamp(2.6rem, 6.2vw, 3.65rem);
+      line-height: 0.88;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .part:hover { color: var(--ink); text-decoration: none; }
+    .part-wrap { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+    .name-block {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .name-main {
+      font-family: var(--cond);
+      font-weight: 700;
+      font-size: clamp(1.15rem, 2.3vw, 1.48rem);
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .name-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Datasheet Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+      margin: 0 0 28px;
+      padding-top: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      width: 100%;
+      gap: 4px 12px;
+    }
+    .tab-btn {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2.5px solid transparent;
+      padding: 4px 0 10px;
+      margin-bottom: -1px;
+      font-family: var(--cond);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+    .sheet-indicator {
+      font: 500 11px/1 var(--mono);
+      color: var(--muted);
+      padding-bottom: 10px;
+    }
+
+    /* Page Sections */
+    .page-view { display: none; }
+    .page-view.active {
+      display: block;
+      animation: sheetFade 0.25s ease-out;
+    }
+    @keyframes sheetFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      font-family: var(--cond);
+      font-weight: 700;
+      font-size: 1.24rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding-bottom: 5px;
+      margin: 30px 0 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sec-tag {
+      font: 400 11px/1 var(--mono);
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-transform: none;
+    }
+    .cols > div > :first-child,
+    .page-view > h1:first-child,
+    .page-view > h2:first-child { margin-top: 0; }
+
+    h3 {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+      text-align: center;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: var(--ink-2); max-width: 56em; }
+    strong { color: var(--ink); font-weight: 600; }
+
+    /* Two-column Front Page */
+    .cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 42px;
+    }
+    .sq { margin: 0; padding: 0; list-style: none; }
+    .sq li {
+      position: relative;
+      padding-left: 1.15em;
+      margin: 0 0 6px;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+    }
+    .sq li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      background: var(--ink);
+    }
+
+    /* Engineering CAD Drawing Frame */
+    .frame {
+      position: relative;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--frame-bg);
+      margin: 6px -28px 4px;
+    }
+    .zx {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      font: 600 10px/1 var(--mono);
+      color: var(--muted);
+      text-align: center;
+    }
+    .zx span { padding: 5px 0; border-right: 1px solid var(--rule); }
+    .zx span:last-child { border-right: 0; }
+    .zx.top { border-bottom: 1px solid var(--rule); }
+    .zx.bot { border-top: 1px solid var(--rule); }
+
+    .zy {
+      position: absolute;
+      top: 21px; bottom: 21px; width: 22px;
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      font: 600 10px/1 var(--mono);
+      color: var(--muted);
+    }
+    .zy.l { left: 0; border-right: 1px solid var(--rule); }
+    .zy.r { right: 0; border-left: 1px solid var(--rule); }
+    .zy span { display: grid; place-items: center; border-bottom: 1px solid var(--rule); }
+    .zy span:last-child { border-bottom: 0; }
+
+    .frame .in { padding: 14px 30px 16px; }
+    .scroll { overflow-x: auto; }
+    figure { margin: 0; min-width: 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    .hint { display: none; font: 400 12px/1.4 var(--mono); color: var(--muted); text-align: center; margin: 0 0 6px; }
+    .code {
+      display: block;
+      text-align: right;
+      font: 500 10.5px/1 var(--mono);
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Interactive Probe Bar inside CAD Frame */
+    .probe-bar {
+      margin: 10px 0 12px;
+      padding: 9px 14px;
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      background: var(--paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 0.85rem;
+    }
+    .probe-ref {
+      font: 600 11.5px/1 var(--mono);
+      color: var(--accent);
+      margin-right: 8px;
+    }
+    .probe-text { color: var(--ink-2); }
+    .probe-action {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: 500 11.5px/1 var(--mono);
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Interactive SVG blocks */
+    .sch-node { cursor: pointer; transition: opacity 0.15s ease; }
+    .sch-node .ic-box {
+      fill: var(--ic-fill);
+      stroke: var(--rule-strong);
+      stroke-width: 1.6;
+      transition: stroke 0.15s ease, stroke-width 0.15s ease, fill 0.15s ease;
+    }
+    .sch-node.live .ic-box { fill: var(--ic-live); }
+    /* Solid organization brand colors for Typical Application IC boxes */
+    .sch-node.org-cypress .ic-box  { fill: #005697; stroke: #003D6B; }
+    .sch-node.org-ti .ic-box       { fill: #CC0000; stroke: #8F0000; }
+    .sch-node.org-iima .ic-box     { fill: #8B1D2C; stroke: #5E121D; }
+    .sch-node.org-genpact .ic-box  { fill: #FF555F; stroke: #C9323C; }
+    .sch-node.org-infineon .ic-box { fill: #0A8276; stroke: #06574F; }
+    .sch-node.org-aiequ .ic-box    { fill: #1C2C5B; stroke: #0F1A3B; stroke-width: 2; }
+    .sch-node[class*="org-"] .sch-txt   { fill: #FFFFFF; }
+    .sch-node[class*="org-"] .sch-muted { fill: rgba(255, 255, 255, 0.85); }
+    .sch-node[class*="org-"] .sch-pin-out { fill: var(--muted); }
+    .sch-node[class*="org-"]:hover .ic-box,
+    .sch-node[class*="org-"].selected .ic-box {
+      stroke: var(--ink);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
+    }
+    .sch-node:hover .ic-box,
+    .sch-node.selected .ic-box {
+      stroke: var(--accent);
+      stroke-width: 2.3;
+    }
+    .sch-wire { stroke: var(--rule-strong); stroke-width: 1.45; fill: none; }
+    .sch-txt { fill: var(--ink); }
+    .sch-muted { fill: var(--muted); }
+    .sch-ref { fill: var(--accent); font-weight: 700; }
+
+    /* Schematic Notes + Engineering Title Block */
+    .low {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 390px);
+      gap: 14px 28px;
+      align-items: end;
+      margin-top: 8px;
+    }
+    .lft {
+      text-align: left;
+      font-family: var(--cond);
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .low ol { margin: 0; padding-left: 1.35em; font-size: 0.86rem; color: var(--ink-2); }
+    .low li { margin: 0 0 4px; }
+    .tb {
+      border: 1.5px solid var(--rule-strong);
+      font-size: 0.76rem;
+      line-height: 1.35;
+      background: var(--paper);
+    }
+    .tb div { display: grid; }
+    .tb .r1 { grid-template-columns: 1fr; }
+    .tb .r2 { grid-template-columns: 0.7fr 2fr 0.7fr; border-top: 1px solid var(--rule); }
+    .tb .r3 { grid-template-columns: 1.3fr 1fr 1.3fr; border-top: 1px solid var(--rule); }
+    .tb span { padding: 5px 9px; border-right: 1px solid var(--rule); }
+    .tb span:last-child { border-right: 0; }
+    .tb small {
+      display: block;
+      font: 500 9.5px/1.2 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .tb strong { font-size: 0.9rem; font-weight: 600; }
+
+    /* Timing Diagram */
+    figure.tm { max-width: 720px; margin: 26px auto 0; }
+    .tm-row { cursor: pointer; }
+    .tm-row path { transition: stroke 0.15s ease, stroke-width 0.15s ease; }
+    .tm-row:hover path, .tm-row.active path { stroke: var(--accent); stroke-width: 2.6; }
+    .tm-readout {
+      text-align: center;
+      font: 500 11.5px/1.4 var(--mono);
+      color: var(--muted);
+      min-height: 1.4em;
+      margin-top: 4px;
+    }
+
+    /* Figures & Pinout */
+    .figs {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 16px 34px;
+      align-items: start;
+    }
+    .figs.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pin-svg-group { cursor: pointer; }
+    .pin-svg-group rect { fill: var(--ic-fill); stroke: var(--rule-strong); stroke-width: 1.4; transition: fill 0.15s ease, stroke 0.15s ease; }
+    .pin-svg-group:hover rect, .pin-svg-group.active rect { fill: var(--accent); stroke: var(--accent); }
+    .pin-svg-group:hover .pin-lbl, .pin-svg-group.active .pin-lbl { fill: var(--accent); }
+    .pinf-item {
+      padding: 6px 10px;
+      margin: 0 -10px 2px;
+      border-radius: 4px;
+      border-left: 2.5px solid transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .pinf-item:hover, .pinf-item.active {
+      background: var(--paper-alt);
+      border-left-color: var(--accent);
+    }
+    .pinf-item strong { font-family: var(--mono); font-size: 0.84rem; color: var(--ink); }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      margin: 0 0 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      text-align: left;
+      padding: 8px 10px;
+      font-family: var(--cond);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      background: var(--paper-alt);
+      border-top: 2px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      color: var(--ink-2);
+    }
+    tbody tr { transition: background-color 0.12s ease; }
+    tbody tr:hover { background: var(--paper-alt); }
+    tbody tr:last-child td { border-bottom: 2px solid var(--rule-strong); }
+    th.n, td.n { text-align: center; width: 4.8em; font-family: var(--mono); font-size: 0.84rem; }
+    td.ref { font-family: var(--mono); font-weight: 600; color: var(--accent); white-space: nowrap; font-size: 0.85rem; }
+    td.rev { font-family: var(--mono); font-weight: 700; width: 3.8em; color: var(--ink); }
+    td.date { font-family: var(--mono); font-size: 0.82rem; white-space: nowrap; color: var(--muted); }
+    .fn { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+
+    /* Part Notes */
+    .pn-card {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .pn-card:last-child { border-bottom: 0; }
+    .pn-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+      margin-bottom: 4px;
+    }
+    .pn-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-align: left;
+      color: var(--ink);
+    }
+    .pn-title b {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-right: 0.6em;
+    }
+    .pn-dates { font: 500 11.5px/1 var(--mono); color: var(--muted); }
+    .pn-meta { font-size: 0.88rem; color: var(--muted); margin: 0 0 8px; }
+    .pn-card ul { margin: 0 0 6px; padding-left: 1.25em; color: var(--ink-2); }
+    .pn-card li { margin: 0 0 4px; font-size: 0.93rem; }
+    .pn-pub {
+      margin: 8px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding-left: 10px;
+      border-left: 2px solid var(--rule);
+    }
+
+    /* Part Numbering Scheme */
+    .pns-wrap {
+      border: 1.5px solid var(--rule-strong);
+      background: var(--frame-bg);
+      padding: 18px 20px 14px;
+      margin: 12px 0 6px;
+    }
+    .pns-seg { cursor: pointer; }
+    .pns-seg rect {
+      fill: var(--ic-fill);
+      stroke: var(--rule-strong);
+      stroke-width: 1.5;
+      transition: fill 0.15s ease, stroke 0.15s ease;
+    }
+    .pns-seg line, .pns-seg path {
+      stroke: var(--muted);
+      stroke-width: 1.25;
+      fill: none;
+      transition: stroke 0.15s ease, stroke-width 0.15s ease;
+    }
+    .pns-seg text { transition: fill 0.15s ease; }
+    .pns-seg:hover rect, .pns-seg.active rect {
+      fill: var(--ic-live);
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
+    .pns-seg:hover line, .pns-seg.active line,
+    .pns-seg:hover path, .pns-seg.active path {
+      stroke: var(--accent);
+      stroke-width: 1.8;
+    }
+    .pns-seg:hover .pns-code, .pns-seg.active .pns-code,
+    .pns-seg:hover .pns-lbl, .pns-seg.active .pns-lbl {
+      fill: var(--accent);
+    }
+    .pns-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .pns-item {
+      padding: 8px 10px;
+      border: 1px solid var(--rule);
+      border-left: 2.5px solid transparent;
+      background: var(--paper);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .pns-item:hover, .pns-item.active {
+      border-left-color: var(--accent);
+      background: var(--paper-alt);
+    }
+    .pns-item strong {
+      display: block;
+      font: 600 11.5px/1.2 var(--mono);
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .pns-item span {
+      display: block;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: var(--ink-2);
+    }
+
+    /* Notice / Hiring Box */
+    .notice {
+      border: 1.5px solid var(--rule-strong);
+      border-left: 4px solid var(--accent);
+      background: var(--paper-alt);
+      padding: 16px 20px;
+      margin: 22px 0 10px;
+    }
+    .notice p:last-child { margin: 0; }
+
+    details { margin: 12px 0 0; font-size: 0.88rem; color: var(--ink-2); }
+    summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    details table { max-width: 26em; margin-top: 10px; }
+
+    /* Footer */
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--rule-strong);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .foot-rev {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+    .foot-rev b {
+      font-family: var(--cond);
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .util-bar { margin: 10px 12px 0; }
+      .sheet { margin: 8px 0 0; border-left: 0; border-right: 0; padding: 24px 20px 18px; box-shadow: none; }
+      .head { display: block; }
+      .part-wrap { text-align: left; margin-top: 10px; }
+      .cols, .figs, .figs.even { grid-template-columns: minmax(0, 1fr); }
+      .cols > div + div { margin-top: 26px; }
+      .figs figure + figure { margin-top: 20px; }
+      .zy { display: none; }
+      .frame { margin-left: 0; margin-right: 0; }
+      .frame .in { padding: 12px; }
+      .frame figure svg { min-width: 760px; }
+      .tm svg { min-width: 540px; }
+      .hint { display: block; }
+      .low { grid-template-columns: minmax(0, 1fr); }
+      .sheet-indicator { display: none; }
+      table.stack thead { display: none; }
+      table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: auto; }
+      table.stack tr { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+      table.stack tbody tr:first-child { border-top: 2px solid var(--rule-strong); }
+      table.stack tbody tr:last-child { border-bottom: 2px solid var(--rule-strong); }
+      table.stack td, table.stack tbody tr:last-child td { border: 0; padding: 2px 0; text-align: left; }
+      table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; color: var(--ink); }
+      table.stack td[data-l=""] { display: none; }
+    }
+
+    @media print {
+      .util-bar, .tabs, .probe-bar, .hint { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .sheet { box-shadow: none !important; border: 0 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+      .page-view { display: block !important; page-break-after: always; }
+      .page-view:last-of-type { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Discreet Document Control Strip -->
+  <div class="util-bar">
+    <div class="util-left">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>RRS-2012 &middot; REV. H &middot; NOVEMBER 2026</span>
+    </div>
+    <div class="util-actions">
+      <button type="button" id="print-btn" class="util-btn">Print / PDF</button>
+      <button type="button" id="theme-btn" class="util-btn" aria-label="Toggle Paper and Dark Lab theme">Dark Lab</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <!-- Classic Linear-Tech / Analog Datasheet Header -->
+    <header>
+      <div class="head">
+        <div class="name-block">
+          <p class="name-main">Rahul Raj Sharma</p>
+          <p class="name-sub">Embedded Engineering Leader</p>
+        </div>
+        <div class="part-wrap">
+          <span class="part-kicker">Product Datasheet &middot; Bengaluru, India</span>
+          <a class="part" href="#view-front" data-go="front">RRS-2012</a>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Main">
+        <div class="tab-list" role="tablist">
+          <button type="button" class="tab-btn" role="tab" data-tab="front" aria-selected="true">Front page</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="specs" aria-selected="false">Characteristics</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="journey" aria-selected="false">Parts and history</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="writing" aria-selected="false">Related documents</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="contact" aria-selected="false">Order information</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+
+      <!-- ============================================================= -->
+      <!-- SHEET 1: FRONT PAGE                                           -->
+      <!-- ============================================================= -->
+      <section id="view-front" class="page-view active" role="tabpanel">
+        <div class="cols">
+          <div>
+            <h1>Features</h1>
+            <ul class="sq">
+              <li>Director of Embedded Engineering at <strong>AIEQU Mobility</strong></li>
+              <li>In semiconductors and embedded systems since 2012</li>
+              <li>Launched <strong>OPTIGA&trade; Trust M MTR</strong>, a secure element for Matter devices, at Infineon</li>
+              <li>USB Type-C and Power Delivery applications engineering at Texas Instruments</li>
+              <li>Holds one patent on a USB-PD use case from Texas Instruments</li>
+              <li>PSOC 3, 4 and 5 applications and system hardware at Cypress Semiconductor</li>
+              <li>MBA, Indian Institute of Management Ahmedabad</li>
+              <li>Author of multiple application notes, reference designs and tutorials</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Description</h2>
+            <p>I lead the embedded hardware and firmware team at AIEQU Mobility. Before this I spent a decade in semiconductors at Cypress, Texas Instruments and Infineon, with an MBA and three years of software product work in between.</p>
+            <p>I am hiring hardware and firmware engineers in Bengaluru. See <a href="#view-contact" data-go="contact">Order Information</a> for how to reach me.</p>
+
+            <h2>Applications</h2>
+            <ul class="sq">
+              <li>Embedded hardware and firmware teams</li>
+              <li>USB Type-C and Power Delivery systems</li>
+              <li>Secure smart-home devices built on Matter</li>
+              <li>Mixed-signal embedded systems</li>
+              <li>Product strategy and roadmaps</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>
+          <span>Typical Application</span>
+          <span class="sec-tag">Interactive schematic — click any part to probe</span>
+        </h2>
+        <p class="hint">Swipe sideways to see the whole schematic.</p>
+
+        <div class="frame">
+          <div class="zx top" aria-hidden="true"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+          <div class="zy l" aria-hidden="true"><span>C</span><span>B</span><span>A</span></div>
+          <div class="zy r" aria-hidden="true"><span>C</span><span>B</span><span>A</span></div>
+          <div class="in">
+            <figure>
+              <div class="scroll">
+                <svg viewBox="0 0 1000 292" role="img" aria-label="Interactive schematic of the career signal path from RNSIT 2012 through U1 Cypress, U2 Texas Instruments, U3 IIM Ahmedabad, U4 Genpact, U5 Infineon, and U6 AIEQU Mobility to J1 LinkedIn." font-family="IBM Plex Sans Condensed, Arial Narrow, Arial, sans-serif">
+                  <!-- Input Port: B.E. 2012 RNSIT -->
+                  <path d="M4 112 h24 l10 10 l-10 10 h-24 z" class="sch-wire" />
+                  <text x="21" y="104" text-anchor="middle" font-size="11" class="sch-txt">B.E. 2012</text>
+                  <text x="21" y="148" text-anchor="middle" font-size="11" class="sch-muted">RNSIT</text>
+                  <path d="M38 122 H50" class="sch-wire" />
+
+                  <!-- Inter-stage Wires & Year Labels -->
+                  <path d="M162 122 H198 M310 122 H346 M458 122 H494 M606 122 H642 M754 122 H790 M902 122 H932" class="sch-wire" />
+                  <text x="180" y="114" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2016</text>
+                  <text x="328" y="114" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2019</text>
+                  <text x="476" y="114" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2020</text>
+                  <text x="624" y="114" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2023</text>
+                  <text x="772" y="114" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2026</text>
+
+                  <!-- DOC_BUS Taps & Bus -->
+                  <path d="M106 170 V232 M254 170 V232 M698 170 V232 M106 232 H930" class="sch-wire" />
+                  <circle cx="106" cy="232" r="3" fill="currentColor" />
+                  <circle cx="254" cy="232" r="3" fill="currentColor" />
+                  <circle cx="698" cy="232" r="3" fill="currentColor" />
+                  <text x="476" y="224" text-anchor="middle" font-size="10" font-family="IBM Plex Mono, monospace" class="sch-muted">DOC_BUS: APPLICATION NOTES, REFERENCE DESIGNS, TUTORIALS</text>
+
+                  <!-- U1: CYPRESS -->
+                  <g class="sch-node org-cypress" data-part="U1">
+                    <rect x="50" y="74" width="112" height="96" class="ic-box" />
+                    <text x="52" y="66" font-size="13" font-family="IBM Plex Mono, monospace" class="sch-ref">U1</text>
+                    <text x="106" y="100" text-anchor="middle" font-size="12.5" font-weight="700" class="sch-txt">CYPRESS</text>
+                    <text x="106" y="117" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" class="sch-muted">2012–2016</text>
+                    <text x="106" y="138" text-anchor="middle" font-size="10.5" class="sch-txt">PSOC, USB 3.0,</text>
+                    <text x="106" y="153" text-anchor="middle" font-size="10.5" class="sch-txt">USB Type-C/PD</text>
+                    <text x="56" y="117" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">1</text>
+                    <text x="156" y="117" text-anchor="end" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2</text>
+                    <text x="112" y="183" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-pin-out">3</text>
+                  </g>
+
+                  <!-- U2: TEXAS INSTRUMENTS -->
+                  <g class="sch-node org-ti" data-part="U2">
+                    <rect x="198" y="74" width="112" height="96" class="ic-box" />
+                    <text x="200" y="66" font-size="13" font-family="IBM Plex Mono, monospace" class="sch-ref">U2</text>
+                    <text x="254" y="100" text-anchor="middle" font-size="11.2" font-weight="700" class="sch-txt">TEXAS INSTRUMENTS</text>
+                    <text x="254" y="117" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" class="sch-muted">2016–2019</text>
+                    <text x="254" y="138" text-anchor="middle" font-size="11.5" class="sch-txt">USB Type-C,</text>
+                    <text x="254" y="153" text-anchor="middle" font-size="11.5" class="sch-txt">Power Delivery</text>
+                    <text x="204" y="117" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">1</text>
+                    <text x="304" y="117" text-anchor="end" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2</text>
+                    <text x="260" y="183" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-pin-out">3</text>
+                  </g>
+
+                  <!-- TP1: PATENT -->
+                  <g class="sch-node" data-part="TP1">
+                    <path d="M254 74 V50" class="sch-wire" />
+                    <circle cx="254" cy="44" r="6" class="ic-box" />
+                    <text x="267" y="48" font-size="12" font-family="IBM Plex Mono, monospace" class="sch-ref">TP1</text>
+                    <text x="295" y="48" font-size="11" font-family="IBM Plex Mono, monospace" class="sch-txt">PATENT</text>
+                  </g>
+
+                  <!-- U3: IIM AHMEDABAD -->
+                  <g class="sch-node org-iima" data-part="U3">
+                    <rect x="346" y="74" width="112" height="96" class="ic-box" />
+                    <text x="348" y="66" font-size="13" font-family="IBM Plex Mono, monospace" class="sch-ref">U3</text>
+                    <text x="402" y="100" text-anchor="middle" font-size="12" font-weight="700" class="sch-txt">IIM AHMEDABAD</text>
+                    <text x="402" y="117" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" class="sch-muted">2019–2020</text>
+                    <text x="402" y="142" text-anchor="middle" font-size="12" class="sch-txt">MBA</text>
+                    <text x="352" y="117" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">1</text>
+                    <text x="452" y="117" text-anchor="end" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2</text>
+                  </g>
+
+                  <!-- U4: GENPACT -->
+                  <g class="sch-node org-genpact" data-part="U4">
+                    <rect x="494" y="74" width="112" height="96" class="ic-box" />
+                    <text x="496" y="66" font-size="13" font-family="IBM Plex Mono, monospace" class="sch-ref">U4</text>
+                    <text x="550" y="100" text-anchor="middle" font-size="12.5" font-weight="700" class="sch-txt">GENPACT</text>
+                    <text x="550" y="117" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" class="sch-muted">2020–2023</text>
+                    <text x="550" y="142" text-anchor="middle" font-size="11.5" class="sch-txt">SaaS product</text>
+                    <text x="500" y="117" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">1</text>
+                    <text x="600" y="117" text-anchor="end" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2</text>
+                  </g>
+
+                  <!-- U5: INFINEON -->
+                  <g class="sch-node org-infineon" data-part="U5">
+                    <rect x="642" y="74" width="112" height="96" class="ic-box" />
+                    <text x="644" y="66" font-size="13" font-family="IBM Plex Mono, monospace" class="sch-ref">U5</text>
+                    <text x="698" y="100" text-anchor="middle" font-size="12.5" font-weight="700" class="sch-txt">INFINEON</text>
+                    <text x="698" y="117" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" class="sch-muted">2023–2026</text>
+                    <text x="698" y="134" text-anchor="middle" font-size="9.2" class="sch-txt">Secure Elements, Matter,</text>
+                    <text x="698" y="146" text-anchor="middle" font-size="9.2" class="sch-txt">MCUs, Edge AI,</text>
+                    <text x="698" y="158" text-anchor="middle" font-size="9.2" class="sch-txt">Motor Control</text>
+                    <text x="648" y="117" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">1</text>
+                    <text x="748" y="117" text-anchor="end" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2</text>
+                    <text x="704" y="183" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-pin-out">3</text>
+                  </g>
+
+                  <!-- U6: AIEQU MOBILITY (LIVE) -->
+                  <g class="sch-node live selected org-aiequ" data-part="U6">
+                    <rect x="790" y="74" width="112" height="96" class="ic-box" />
+                    <text x="792" y="66" font-size="13" font-family="IBM Plex Mono, monospace" class="sch-ref">U6</text>
+                    <text x="846" y="100" text-anchor="middle" font-size="12" font-weight="700" class="sch-txt">AIEQU MOBILITY</text>
+                    <text x="846" y="117" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" class="sch-muted">Since 2026</text>
+                    <text x="846" y="138" text-anchor="middle" font-size="10.5" class="sch-txt">Automotive</text>
+                    <text x="846" y="153" text-anchor="middle" font-size="10.5" class="sch-txt">Embedded Systems</text>
+                    <text x="796" y="117" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">1</text>
+                    <text x="896" y="117" text-anchor="end" font-size="9.5" font-family="IBM Plex Mono, monospace" class="sch-muted">2</text>
+                  </g>
+
+                  <!-- Ground Symbol: Bengaluru -->
+                  <path d="M880 170 V192 M868 192 h24 M873 197 h14 M877 202 h6" class="sch-wire" />
+                  <text x="898" y="188" font-size="10" font-family="IBM Plex Mono, monospace" class="sch-muted">BENGALURU</text>
+
+                  <!-- Output Connector J1: LinkedIn -->
+                  <g class="sch-node" data-part="J1">
+                    <rect x="932" y="107" width="46" height="30" class="ic-box" />
+                    <text x="955" y="126.5" text-anchor="middle" font-size="13" font-family="IBM Plex Mono, monospace" class="sch-ref">J1</text>
+                    <text x="955" y="154" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" class="sch-muted">LINKEDIN</text>
+                  </g>
+
+                  <!-- DOC_BUS Port -->
+                  <g class="sch-node" data-part="DOCS">
+                    <path d="M930 222 h24 l10 10 l-10 10 h-24 z" class="ic-box" />
+                    <text x="947" y="258" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" class="sch-muted">DOCUMENTS</text>
+                  </g>
+                </svg>
+              </div>
+            </figure>
+
+            <!-- Live Component Probe Readout -->
+            <div class="probe-bar" aria-live="polite">
+              <div>
+                <span id="probe-ref" class="probe-ref">U6 &middot; AIEQU MOBILITY</span>
+                <span id="probe-text" class="probe-text">Director, Embedded Engineering (Nov 2026 to present) — Leading hardware &amp; firmware teams in Bengaluru.</span>
+              </div>
+              <button type="button" id="probe-btn" class="probe-action">Inspect in Parts &amp; History &rarr;</button>
+            </div>
+
+            <div class="low">
+              <div>
+                <p class="lft">Notes</p>
+                <ol>
+                  <li>Each part is a role. See <a href="#view-journey" data-go="journey">Parts and History</a>.</li>
+                  <li>TP1 is the patent from my Texas Instruments design work.</li>
+                  <li>J1 is LinkedIn. See <a href="#view-contact" data-go="contact">Order Information</a>.</li>
+                  <li>All dates are as listed on LinkedIn.</li>
+                </ol>
+              </div>
+              <div class="tb" role="group" aria-label="Title block">
+                <div class="r1"><span><small>Title</small><strong>Rahul Raj Sharma, career signal path</strong></span></div>
+                <div class="r2"><span><small>Size</small>Web</span><span><small>Document number</small>RRS-2012</span><span><small>Rev</small>H</span></div>
+                <div class="r3"><span><small>Date</small>November 2026</span><span><small>Sheet</small>1 of 1</span><span><small>Drawn</small>R. R. Sharma</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="zx bot" aria-hidden="true"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+        </div>
+        <span class="code">2012 TA01a</span>
+
+        <!-- Employment Timing Diagram -->
+        <figure class="tm">
+          <h3>Employment vs Year</h3>
+          <p class="hint">Swipe sideways to see every year.</p>
+          <div class="scroll">
+            <svg viewBox="0 0 620 268" role="img" aria-label="Timing diagram of employment from 2012 to 2026." font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+              <g stroke="var(--rule)" stroke-width="1">
+                <line x1="96" y1="14" x2="96" y2="224" /><line x1="128.5" y1="14" x2="128.5" y2="224" />
+                <line x1="161" y1="14" x2="161" y2="224" /><line x1="193.5" y1="14" x2="193.5" y2="224" />
+                <line x1="226.1" y1="14" x2="226.1" y2="224" /><line x1="258.6" y1="14" x2="258.6" y2="224" />
+                <line x1="291.1" y1="14" x2="291.1" y2="224" /><line x1="323.6" y1="14" x2="323.6" y2="224" />
+                <line x1="356.1" y1="14" x2="356.1" y2="224" /><line x1="388.6" y1="14" x2="388.6" y2="224" />
+                <line x1="421.2" y1="14" x2="421.2" y2="224" /><line x1="453.7" y1="14" x2="453.7" y2="224" />
+                <line x1="486.2" y1="14" x2="486.2" y2="224" /><line x1="518.7" y1="14" x2="518.7" y2="224" />
+                <line x1="551.2" y1="14" x2="551.2" y2="224" /><line x1="583.7" y1="14" x2="583.7" y2="224" />
+              </g>
+              <g font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--muted)" text-anchor="middle">
+                <text x="96" y="241">2012</text><text x="161" y="241">2014</text><text x="226.1" y="241">2016</text>
+                <text x="291.1" y="241">2018</text><text x="356.1" y="241">2020</text><text x="421.2" y="241">2022</text>
+                <text x="486.2" y="241">2024</text><text x="551.2" y="241">2026</text>
+                <text x="348" y="260" font-weight="600">YEAR</text>
+              </g>
+              <line x1="96" y1="224" x2="600" y2="224" stroke="var(--rule-strong)" stroke-width="1.2" />
+
+              <g class="tm-row" data-tm="Cypress Semiconductor · Jun 2012 – Apr 2016 (47 months)">
+                <rect x="96" y="23" width="504" height="28" fill="transparent" />
+                <path d="M96 45 H109.5 V29 H234.2 V45 H600" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+                <text x="86" y="42" text-anchor="end" font-size="11.5" font-weight="700" font-family="IBM Plex Mono, monospace" fill="var(--ink)">CYPRESS</text>
+              </g>
+              <g class="tm-row" data-tm="Texas Instruments · Apr 2016 – Mar 2019 (36 months)">
+                <rect x="96" y="57" width="504" height="28" fill="transparent" />
+                <path d="M96 79 H234.2 V63 H329.0 V79 H600" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+                <text x="86" y="76" text-anchor="end" font-size="11.5" font-weight="700" font-family="IBM Plex Mono, monospace" fill="var(--ink)">TI</text>
+              </g>
+              <g class="tm-row" data-tm="IIM Ahmedabad (MBA) · Apr 2019 – Mar 2020 (12 months)">
+                <rect x="96" y="91" width="504" height="28" fill="transparent" />
+                <path d="M96 113 H331.7 V97 H361.5 V113 H600" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+                <text x="86" y="110" text-anchor="end" font-size="11.5" font-weight="700" font-family="IBM Plex Mono, monospace" fill="var(--ink)">IIM-A</text>
+              </g>
+              <g class="tm-row" data-tm="Genpact · Jul 2020 – Aug 2023 (38 months)">
+                <rect x="96" y="125" width="504" height="28" fill="transparent" />
+                <path d="M96 147 H372.4 V131 H472.6 V147 H600" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+                <text x="86" y="144" text-anchor="end" font-size="11.5" font-weight="700" font-family="IBM Plex Mono, monospace" fill="var(--ink)">GENPACT</text>
+              </g>
+              <g class="tm-row" data-tm="Infineon Technologies · Aug 2023 – Nov 2026 (40 months)">
+                <rect x="96" y="159" width="504" height="28" fill="transparent" />
+                <path d="M96 181 H472.6 V165 H578.3 V181 H600" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+                <text x="86" y="178" text-anchor="end" font-size="11.5" font-weight="700" font-family="IBM Plex Mono, monospace" fill="var(--ink)">INFINEON</text>
+              </g>
+              <g class="tm-row active" data-tm="AIEQU Mobility · Nov 2026 – Present (Active)">
+                <rect x="96" y="193" width="504" height="28" fill="transparent" />
+                <path d="M96 215 H578.3 V199 H600.0" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M606.0 199 l-7 -4 v8 z" fill="var(--accent)" />
+                <text x="86" y="212" text-anchor="end" font-size="11.5" font-weight="700" font-family="IBM Plex Mono, monospace" fill="var(--accent)">AIEQU</text>
+              </g>
+            </svg>
+          </div>
+          <p id="tm-readout" class="tm-readout">AIEQU Mobility &middot; Nov 2026 – Present (Active)</p>
+          <span class="code">2012 TA01b</span>
+        </figure>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- SHEET 2: CHARACTERISTICS                                      -->
+      <!-- ============================================================= -->
+      <section id="view-specs" class="page-view" role="tabpanel">
+        <h1>
+          <span>Pin Configuration</span>
+          <span class="sec-tag">Hover or click any pin</span>
+        </h1>
+        <div class="figs">
+          <figure>
+            <svg viewBox="0 0 420 250" role="img" aria-label="8-lead DIP pin configuration for RRS-2012" font-family="IBM Plex Mono, monospace">
+              <rect x="150" y="34" width="120" height="184" fill="var(--ic-fill)" stroke="var(--rule-strong)" stroke-width="1.6" />
+              <path d="M196 34 a14 14 0 0 0 28 0" fill="none" stroke="var(--rule-strong)" stroke-width="1.6" />
+              <text x="210" y="126" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">RRS-2012</text>
+              <text x="210" y="144" text-anchor="middle" font-size="10" fill="var(--muted)">TOP VIEW</text>
+
+              <g class="pin-svg-group active" data-pin="1"><rect x="124" y="50" width="26" height="14" /><text x="158" y="61" font-size="11" fill="var(--muted)">1</text><text x="116" y="61.5" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)" class="pin-lbl">GND</text></g>
+              <g class="pin-svg-group" data-pin="2"><rect x="124" y="96" width="26" height="14" /><text x="158" y="107" font-size="11" fill="var(--muted)">2</text><text x="116" y="107.5" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)" class="pin-lbl">HW</text></g>
+              <g class="pin-svg-group" data-pin="3"><rect x="124" y="142" width="26" height="14" /><text x="158" y="153" font-size="11" fill="var(--muted)">3</text><text x="116" y="153.5" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)" class="pin-lbl">OUT</text></g>
+              <g class="pin-svg-group" data-pin="4"><rect x="124" y="188" width="26" height="14" /><text x="158" y="199" font-size="11" fill="var(--muted)">4</text><text x="116" y="199.5" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)" class="pin-lbl">MCU</text></g>
+
+              <g class="pin-svg-group" data-pin="8"><rect x="270" y="50" width="26" height="14" /><text x="262" y="61" text-anchor="end" font-size="11" fill="var(--muted)">8</text><text x="304" y="61.5" font-size="12.5" font-weight="700" fill="var(--ink)" class="pin-lbl">DOC</text></g>
+              <g class="pin-svg-group" data-pin="7"><rect x="270" y="96" width="26" height="14" /><text x="262" y="107" text-anchor="end" font-size="11" fill="var(--muted)">7</text><text x="304" y="107.5" font-size="12.5" font-weight="700" fill="var(--ink)" class="pin-lbl">PM</text></g>
+              <g class="pin-svg-group" data-pin="6"><rect x="270" y="142" width="26" height="14" /><text x="262" y="153" text-anchor="end" font-size="11" fill="var(--muted)">6</text><text x="304" y="153.5" font-size="12.5" font-weight="700" fill="var(--ink)" class="pin-lbl">SEC</text></g>
+              <g class="pin-svg-group" data-pin="5"><rect x="270" y="188" width="26" height="14" /><text x="262" y="199" text-anchor="end" font-size="11" fill="var(--muted)">5</text><text x="304" y="199.5" font-size="12.5" font-weight="700" fill="var(--ink)" class="pin-lbl">PD</text></g>
+            </svg>
+            <span class="code">8-LEAD PACKAGE</span>
+          </figure>
+
+          <div class="pinf">
+            <div class="pinf-item active" data-pin="1"><strong>GND (Pin 1):</strong> Based in Bengaluru, India.</div>
+            <div class="pinf-item" data-pin="2"><strong>HW (Pin 2):</strong> Hardware design, design reviews and debug.</div>
+            <div class="pinf-item" data-pin="3"><strong>OUT (Pin 3):</strong> Contact. Message me on LinkedIn.</div>
+            <div class="pinf-item" data-pin="4"><strong>MCU (Pin 4):</strong> Microcontrollers and embedded systems, including PSoC 3, 4 and 5.</div>
+            <div class="pinf-item" data-pin="5"><strong>PD (Pin 5):</strong> USB Type-C and Power Delivery.</div>
+            <div class="pinf-item" data-pin="6"><strong>SEC (Pin 6):</strong> Secure elements and Matter.</div>
+            <div class="pinf-item" data-pin="7"><strong>PM (Pin 7):</strong> Product strategy and roadmaps.</div>
+            <div class="pinf-item" data-pin="8"><strong>DOC (Pin 8):</strong> Application notes, reference designs and tutorials.</div>
+          </div>
+        </div>
+
+        <h2>Career Characteristics</h2>
+        <table class="stack">
+          <thead>
+            <tr><th>Parameter</th><th>Conditions</th><th class="n">Min</th><th class="n">Typ</th><th class="n">Max</th><th class="n">Units</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Time since first role</strong></td><td>June 2012 to November 2026</td><td class="n" data-l=""></td><td class="n" data-l="Typ">14.4</td><td class="n" data-l=""></td><td class="n" data-l="Units">years</td></tr>
+            <tr><td><strong>Tenure per employer</strong></td><td>Completed employers, n = 4</td><td class="n" data-l="Min">36</td><td class="n" data-l="Typ">39</td><td class="n" data-l="Max">47</td><td class="n" data-l="Units">months</td></tr>
+            <tr><td><strong>Time in semiconductors</strong></td><td>Cypress, Texas Instruments, Infineon</td><td class="n" data-l=""></td><td class="n" data-l="Typ">123</td><td class="n" data-l=""></td><td class="n" data-l="Units">months</td></tr>
+            <tr><td><strong>Time in software product</strong></td><td>Genpact</td><td class="n" data-l=""></td><td class="n" data-l="Typ">38</td><td class="n" data-l=""></td><td class="n" data-l="Units">months</td></tr>
+            <tr><td><strong>Employers</strong></td><td>Including the current one</td><td class="n" data-l=""></td><td class="n" data-l="Typ">5</td><td class="n" data-l=""></td><td class="n" data-l=""></td></tr>
+            <tr><td><strong>Roles held</strong></td><td>Including the current one</td><td class="n" data-l=""></td><td class="n" data-l="Typ">7</td><td class="n" data-l=""></td><td class="n" data-l=""></td></tr>
+            <tr><td><strong>Patents</strong></td><td>Texas Instruments design work</td><td class="n" data-l=""></td><td class="n" data-l="Typ">1</td><td class="n" data-l=""></td><td class="n" data-l=""></td></tr>
+            <tr><td><strong>Degrees</strong></td><td>B.E. and MBA</td><td class="n" data-l=""></td><td class="n" data-l="Typ">2</td><td class="n" data-l=""></td><td class="n" data-l=""></td></tr>
+          </tbody>
+        </table>
+
+        <h2>Typical Performance Characteristics</h2>
+        <div class="figs even">
+          <figure>
+            <h3>Tenure by Employer</h3>
+            <svg viewBox="0 0 400 174" role="img" aria-label="Tenure by employer: Cypress 47 months; Texas Instruments 36 months; Genpact 38 months; Infineon 40 months" font-family="IBM Plex Sans, Arial, sans-serif">
+              <g stroke="var(--rule)" stroke-width="1">
+                <line x1="118" y1="14" x2="118" y2="134" /><line x1="164.8" y1="14" x2="164.8" y2="134" />
+                <line x1="211.6" y1="14" x2="211.6" y2="134" /><line x1="258.4" y1="14" x2="258.4" y2="134" />
+                <line x1="305.2" y1="14" x2="305.2" y2="134" /><line x1="352" y1="14" x2="352" y2="134" />
+              </g>
+              <g font-size="10.5" font-family="IBM Plex Mono, monospace" fill="var(--muted)" text-anchor="middle">
+                <text x="118" y="149">0</text><text x="164.8" y="149">10</text><text x="211.6" y="149">20</text>
+                <text x="258.4" y="149">30</text><text x="305.2" y="149">40</text><text x="352" y="149">50</text>
+                <text x="235" y="166" font-weight="600">MONTHS</text>
+              </g>
+              <line x1="118" y1="14" x2="118" y2="134" stroke="var(--rule-strong)" stroke-width="1.2" />
+              <path d="M118 22 h217 a2.5 2.5 0 0 1 2.5 2.5 v9 a2.5 2.5 0 0 1 -2.5 2.5 h-217 z" fill="var(--ink)" />
+              <text x="110" y="33" text-anchor="end" font-size="12" fill="var(--ink)">Cypress</text>
+              <text x="344" y="33" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">47</text>
+
+              <path d="M118 52 h165.5 a2.5 2.5 0 0 1 2.5 2.5 v9 a2.5 2.5 0 0 1 -2.5 2.5 h-165.5 z" fill="var(--ink)" />
+              <text x="110" y="63" text-anchor="end" font-size="12" fill="var(--ink)">Texas Instruments</text>
+              <text x="292.5" y="63" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">36</text>
+
+              <path d="M118 82 h174.8 a2.5 2.5 0 0 1 2.5 2.5 v9 a2.5 2.5 0 0 1 -2.5 2.5 h-174.8 z" fill="var(--ink)" />
+              <text x="110" y="93" text-anchor="end" font-size="12" fill="var(--ink)">Genpact</text>
+              <text x="301.8" y="93" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">38</text>
+
+              <path d="M118 112 h184.2 a2.5 2.5 0 0 1 2.5 2.5 v9 a2.5 2.5 0 0 1 -2.5 2.5 h-184.2 z" fill="var(--accent)" />
+              <text x="110" y="123" text-anchor="end" font-size="12" fill="var(--ink)">Infineon</text>
+              <text x="311.2" y="123" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--accent)">40</text>
+            </svg>
+            <span class="code">2012 G01</span>
+          </figure>
+
+          <figure>
+            <h3>Time by Domain</h3>
+            <svg viewBox="0 0 400 144" role="img" aria-label="Time by domain: Semiconductors 123 months; Software product 38 months; Business school 12 months" font-family="IBM Plex Sans, Arial, sans-serif">
+              <g stroke="var(--rule)" stroke-width="1">
+                <line x1="118" y1="14" x2="118" y2="104" /><line x1="164.8" y1="14" x2="164.8" y2="104" />
+                <line x1="211.6" y1="14" x2="211.6" y2="104" /><line x1="258.4" y1="14" x2="258.4" y2="104" />
+                <line x1="305.2" y1="14" x2="305.2" y2="104" /><line x1="352" y1="14" x2="352" y2="104" />
+              </g>
+              <g font-size="10.5" font-family="IBM Plex Mono, monospace" fill="var(--muted)" text-anchor="middle">
+                <text x="118" y="119">0</text><text x="164.8" y="119">25</text><text x="211.6" y="119">50</text>
+                <text x="258.4" y="119">75</text><text x="305.2" y="119">100</text><text x="352" y="119">125</text>
+                <text x="235" y="136" font-weight="600">MONTHS</text>
+              </g>
+              <line x1="118" y1="14" x2="118" y2="104" stroke="var(--rule-strong)" stroke-width="1.2" />
+              <path d="M118 22 h227.3 a2.5 2.5 0 0 1 2.5 2.5 v9 a2.5 2.5 0 0 1 -2.5 2.5 h-227.3 z" fill="var(--accent)" />
+              <text x="110" y="33" text-anchor="end" font-size="12" fill="var(--ink)">Semiconductors</text>
+              <text x="354" y="33" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--accent)">123</text>
+
+              <path d="M118 52 h68.1 a2.5 2.5 0 0 1 2.5 2.5 v9 a2.5 2.5 0 0 1 -2.5 2.5 h-68.1 z" fill="var(--ink)" />
+              <text x="110" y="63" text-anchor="end" font-size="12" fill="var(--ink)">Software product</text>
+              <text x="195" y="63" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">38</text>
+
+              <path d="M118 82 h19.5 a2.5 2.5 0 0 1 2.5 2.5 v9 a2.5 2.5 0 0 1 -2.5 2.5 h-19.5 z" fill="var(--ink)" />
+              <text x="110" y="93" text-anchor="end" font-size="12" fill="var(--ink)">Business school</text>
+              <text x="146.5" y="93" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--ink)">12</text>
+            </svg>
+            <span class="code">2012 G02</span>
+          </figure>
+        </div>
+
+        <details>
+          <summary>Chart data as a table</summary>
+          <table>
+            <thead><tr><th>Item</th><th class="n">Months</th></tr></thead>
+            <tbody>
+              <tr><td>Cypress</td><td class="n">47</td></tr>
+              <tr><td>Texas Instruments</td><td class="n">36</td></tr>
+              <tr><td>Genpact</td><td class="n">38</td></tr>
+              <tr><td>Infineon</td><td class="n">40</td></tr>
+              <tr><td>Semiconductors</td><td class="n">123</td></tr>
+              <tr><td>Software product</td><td class="n">38</td></tr>
+              <tr><td>Business school</td><td class="n">12</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- SHEET 3: PARTS AND HISTORY                                    -->
+      <!-- ============================================================= -->
+      <section id="view-journey" class="page-view" role="tabpanel">
+        <h1>Parts List</h1>
+        <p>Reference designators match the schematic on the <a href="#view-front" data-go="front">front page</a>. U1A and U1B are two roles at the same employer.</p>
+        <table class="stack">
+          <thead><tr><th>Ref</th><th>Role</th><th>Employer</th><th>Dates</th></tr></thead>
+          <tbody>
+            <tr><td class="ref" data-l="Ref">U6</td><td>Director, Embedded Engineering</td><td data-l="Employer">AIEQU Mobility</td><td class="date" data-l="Dates">Nov 2026 to present</td></tr>
+            <tr><td class="ref" data-l="Ref">U5</td><td>Principal Engineer, earlier Product Marketing Manager</td><td data-l="Employer">Infineon Technologies</td><td class="date" data-l="Dates">Aug 2023 to Nov 2026</td></tr>
+            <tr><td class="ref" data-l="Ref">U4</td><td>Assistant Vice President</td><td data-l="Employer">Genpact</td><td class="date" data-l="Dates">Jul 2020 to Aug 2023</td></tr>
+            <tr><td class="ref" data-l="Ref">U2</td><td>Applications Engineer, USB Type-C and Power Delivery</td><td data-l="Employer">Texas Instruments</td><td class="date" data-l="Dates">Apr 2016 to Mar 2019</td></tr>
+            <tr><td class="ref" data-l="Ref">U1B</td><td>Senior System Engineer</td><td data-l="Employer">Cypress Semiconductor</td><td class="date" data-l="Dates">Jul 2014 to Apr 2016</td></tr>
+            <tr><td class="ref" data-l="Ref">U1A</td><td>Applications Engineer, PSoC</td><td data-l="Employer">Cypress Semiconductor</td><td class="date" data-l="Dates">Jun 2012 to Jun 2014</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Part Notes</h2>
+        <div class="pn">
+          <div class="pn-card" id="part-U6">
+            <div class="pn-head"><h3 class="pn-title"><b>U6</b>AIEQU Mobility</h3><span class="pn-dates">Nov 2026 – Present</span></div>
+            <p class="pn-meta">Director, Embedded Engineering</p>
+            <ul>
+              <li>Lead embedded engineering across hardware and firmware.</li>
+              <li>Building the hardware and firmware team in Bengaluru.</li>
+            </ul>
+          </div>
+
+          <div class="pn-card" id="part-U5">
+            <div class="pn-head"><h3 class="pn-title"><b>U5</b>Infineon Technologies</h3><span class="pn-dates">Aug 2023 – Nov 2026</span></div>
+            <p class="pn-meta">Principal Engineer, earlier Product Marketing Manager</p>
+            <ul>
+              <li>Launched OPTIGA&trade; Trust M MTR, a secure element for Matter smart-home devices.</li>
+              <li>Worked with partners to define and build the Matter provisioning services for OPTIGA Trust M MTR.</li>
+              <li>Product Marketing Manager from August 2023 to July 2025, then Principal Engineer until November 2026.</li>
+            </ul>
+          </div>
+
+          <div class="pn-card" id="part-U4">
+            <div class="pn-head"><h3 class="pn-title"><b>U4</b>Genpact</h3><span class="pn-dates">Jul 2020 – Aug 2023</span></div>
+            <p class="pn-meta">Assistant Vice President</p>
+            <ul>
+              <li>Owned strategy, roadmap and delivery for several SaaS products in finance and accounting and in case management.</li>
+              <li>Led a cross-functional team of architects, developers, QA and business analysts.</li>
+              <li>Set the roadmap with customers, and worked with other product lines and operations on cross-selling.</li>
+            </ul>
+          </div>
+
+          <div class="pn-card" id="part-U2">
+            <div class="pn-head"><h3 class="pn-title"><b>U2</b>Texas Instruments</h3><span class="pn-dates">Apr 2016 – Mar 2019</span></div>
+            <p class="pn-meta">Applications Engineer, USB Type-C and Power Delivery</p>
+            <ul>
+              <li>Supported key customers on their USB Power Delivery designs.</li>
+              <li>Reviewed hardware for new customer designs and took part in most hardware debugs, including urgent ones blocking production.</li>
+              <li>Designed the first single-port power bank compliant with USB Type-C and USB PD for laptop and phone charging, and worked with vendors in China on the first builds.</li>
+              <li>Received a patent on one of my designs.</li>
+              <li>Wrote application notes so mass-market customers could use TI devices with little support.</li>
+            </ul>
+            <p class="pn-pub">Published: TPS6598x PDIO Alternate Mode; Hardware Design Guideline for TPS65987 USB Power Delivery Controllers; USB Type-C PD Power Bank Reference Design.</p>
+          </div>
+
+          <div class="pn-card" id="part-U1">
+            <div class="pn-head"><h3 class="pn-title"><b>U1B</b>Cypress Semiconductor</h3><span class="pn-dates">Jul 2014 – Apr 2016</span></div>
+            <p class="pn-meta">Senior System Engineer</p>
+            <ul>
+              <li>Designed hardware for monitors, docks and laptops.</li>
+              <li>Worked on evaluation kits such as the CY4502 and on USB-PD cable designs, and wrote technical collateral.</li>
+            </ul>
+          </div>
+
+          <div class="pn-card">
+            <div class="pn-head"><h3 class="pn-title"><b>U1A</b>Cypress Semiconductor</h3><span class="pn-dates">Jun 2012 – Jun 2014</span></div>
+            <p class="pn-meta">Applications Engineer, PSoC</p>
+            <ul>
+              <li>Worked on the PSoC 3, 4 and 5 families: starter designs, customer support, and technical reference manuals and application notes.</li>
+            </ul>
+            <p class="pn-pub">Published: 100 Projects in 100 Days (PSoC 4 Pioneer Kit); AN87391: PSoC 4 Segment LCD Direct Drive.</p>
+          </div>
+        </div>
+
+        <h2>Revision History</h2>
+        <table class="stack">
+          <thead><tr><th>Rev</th><th>Date</th><th>Description</th><th>Part</th></tr></thead>
+          <tbody>
+            <tr><td class="rev" data-l="Rev">H</td><td class="date">Nov 2026</td><td>Director, Embedded Engineering, AIEQU Mobility</td><td class="ref" data-l="Part">U6</td></tr>
+            <tr><td class="rev" data-l="Rev">G</td><td class="date">Aug 2025</td><td>Principal Engineer, Infineon Technologies</td><td class="ref" data-l="Part">U5</td></tr>
+            <tr><td class="rev" data-l="Rev">F</td><td class="date">Aug 2023</td><td>Product Marketing Manager, Infineon Technologies</td><td class="ref" data-l="Part">U5</td></tr>
+            <tr><td class="rev" data-l="Rev">E</td><td class="date">Jul 2020</td><td>Assistant Vice President, Genpact</td><td class="ref" data-l="Part">U4</td></tr>
+            <tr><td class="rev" data-l="Rev">D</td><td class="date">Apr 2019</td><td>MBA, IIM Ahmedabad</td><td class="ref" data-l="Part">U3</td></tr>
+            <tr><td class="rev" data-l="Rev">C</td><td class="date">Apr 2016</td><td>Applications Engineer, Texas Instruments</td><td class="ref" data-l="Part">U2</td></tr>
+            <tr><td class="rev" data-l="Rev">B</td><td class="date">Jul 2014</td><td>Senior System Engineer, Cypress Semiconductor</td><td class="ref" data-l="Part">U1B</td></tr>
+            <tr><td class="rev" data-l="Rev">A</td><td class="date">Jun 2012</td><td>Applications Engineer, Cypress Semiconductor</td><td class="ref" data-l="Part">U1A</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="part-U3">Qualifications</h2>
+        <table class="stack">
+          <thead><tr><th>Years</th><th>Institution</th><th>Qualification</th></tr></thead>
+          <tbody>
+            <tr><td class="date">2019 to 2020</td><td><strong>Indian Institute of Management Ahmedabad</strong></td><td>MBA</td></tr>
+            <tr><td class="date">2008 to 2012</td><td><strong>RNS Institute of Technology</strong></td><td>B.E., Electrical, Electronics and Communications Engineering</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- SHEET 4: RELATED DOCUMENTS                                    -->
+      <!-- ============================================================= -->
+      <section id="view-writing" class="page-view" role="tabpanel">
+        <h1>Related Documents</h1>
+        <table class="stack">
+          <thead><tr><th>Title</th><th>Description</th><th>Comments</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong><a href="https://www.electronicsforu.com/electronics-projects/ne555-timer-rebuilt-in-psoc-4-a-hands-on-mixed-signal-design-tutorial" target="_blank" rel="noopener noreferrer">NE555 Timer Rebuilt in PSOC 4: A Hands-On Mixed-Signal Design Tutorial &nearr;</a></strong></td>
+              <td>Rebuilding the classic 555 timer inside a PSoC 4 from its comparators and digital blocks, as a way to learn mixed-signal design.</td>
+              <td class="date">Electronics For You, 2026</td>
+            </tr>
+            <tr>
+              <td><strong>USB Type-C PD Power Bank Reference Design</strong></td>
+              <td>Reference design.</td>
+              <td class="date">Texas Instruments</td>
+            </tr>
+            <tr>
+              <td><strong>Hardware Design Guideline for TPS65987 USB Power Delivery Controllers</strong></td>
+              <td>Application note.</td>
+              <td class="date">Texas Instruments</td>
+            </tr>
+            <tr>
+              <td><strong>TPS6598x PDIO Alternate Mode</strong></td>
+              <td>Application note.</td>
+              <td class="date">Texas Instruments</td>
+            </tr>
+            <tr>
+              <td><strong>AN87391: PSoC 4 Segment LCD Direct Drive</strong></td>
+              <td>Application note on driving segment LCD glass with the LCD driver built into PSoC 4. Written with Nidhin MS.</td>
+              <td class="date">Cypress Semiconductor</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Essays</h2>
+        <table class="stack">
+          <thead><tr><th>Title</th><th>Description</th><th>Comments</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong><a href="https://rahul.beehiiv.com/p/a-date-that-sets-you-free-reforming-undertrial-bail-though-remand-orders" target="_blank" rel="noopener noreferrer">A Date That Sets You Free: Reforming Undertrial Bail Through Remand Orders &nearr;</a></strong></td>
+              <td>A proposal to write a conditional release date into remand orders, so undertrials in petty cases get bail without needing a lawyer.</td>
+              <td class="date">Newsletter, Mar 2026</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://rahul.beehiiv.com/p/from-nowhere-to-somewhere" target="_blank" rel="noopener noreferrer">From Nowhere to Somewhere &nearr;</a></strong></td>
+              <td>The story of my own path through school, engineering and business school.</td>
+              <td class="date">Newsletter, Nov 2023</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://rahul.beehiiv.com/p/mirage-make-india" target="_blank" rel="noopener noreferrer">The mirage of Make in India &nearr;</a></strong></td>
+              <td>An argument that most Make in India electronics are only assembled in India.</td>
+              <td class="date">Newsletter, Aug 2023</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>More essays are on <a href="https://rahul.beehiiv.com/" target="_blank" rel="noopener noreferrer">the newsletter</a>.</p>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- SHEET 5: ORDER INFORMATION                                    -->
+      <!-- ============================================================= -->
+      <section id="view-contact" class="page-view" role="tabpanel">
+        <h1>Order Information</h1>
+        <p>The best way to reach me is a message on LinkedIn. I am glad to hear from engineers who want to join the team, and from anyone who wants to talk about embedded hardware, USB-C power or secure IoT.</p>
+
+        <table class="stack">
+          <thead><tr><th>Ref</th><th>Channel</th><th>Address</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="ref" data-l="Ref">J1</td>
+              <td><strong>LinkedIn</strong></td>
+              <td><a href="https://www.linkedin.com/in/rahulrajsharma/" target="_blank" rel="noopener noreferrer">linkedin.com/in/rahulrajsharma &nearr;</a></td>
+              <td>Work, hiring and introductions</td>
+            </tr>
+            <tr>
+              <td class="ref" data-l="Ref">J2</td>
+              <td><strong>Newsletter</strong></td>
+              <td><a href="https://rahul.beehiiv.com/" target="_blank" rel="noopener noreferrer">rahul.beehiiv.com &nearr;</a></td>
+              <td>Occasional essays</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="notice">
+          <p><strong>Hiring in Bengaluru.</strong> I am building a hardware and firmware team. I look for engineers who think from first principles, have shipped projects end to end, and can explain why they made the choices they did.</p>
+          <p>Open now: Firmware Engineer (SDE 3), on-site. <a href="https://www.linkedin.com/in/rahulrajsharma/" target="_blank" rel="noopener noreferrer">See the open role on LinkedIn &nearr;</a>.</p>
+        </div>
+
+        <h2>
+          <span>Part Numbering Scheme</span>
+          <span class="sec-tag">Hover or click any field to decode</span>
+        </h2>
+        <div class="pns-wrap">
+          <div class="scroll">
+            <svg viewBox="0 0 760 156" role="img" aria-label="Part numbering scheme for RRS-2012-H-BLR-E. RRS: Device family (Rahul Raj Sharma). 2012: First role year. H: Revision level (Nov 2026). BLR: Operating base (Bengaluru). E: Domain grade (Embedded Leadership)." font-family="IBM Plex Mono, monospace">
+              <!-- Hyphens between segments -->
+              <text x="150" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="var(--muted)">&ndash;</text>
+              <text x="314" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="var(--muted)">&ndash;</text>
+              <text x="434" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="var(--muted)">&ndash;</text>
+              <text x="580" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="var(--muted)">&ndash;</text>
+
+              <!-- Segment 1: RRS -->
+              <g class="pns-seg active" data-pns="1">
+                <rect x="28" y="14" width="108" height="36" rx="2" />
+                <text x="82" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)" class="pns-code">RRS</text>
+                <path d="M82 50 V132 H102" />
+                <text x="108" y="136" font-size="11" font-weight="600" fill="var(--ink)" class="pns-lbl">Family: Rahul Raj Sharma</text>
+              </g>
+
+              <!-- Segment 2: 2012 -->
+              <g class="pns-seg" data-pns="2">
+                <rect x="164" y="14" width="136" height="36" rx="2" />
+                <text x="232" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)" class="pns-code">2012</text>
+                <path d="M232 50 V108 H252" />
+                <text x="258" y="112" font-size="11" font-weight="600" fill="var(--ink)" class="pns-lbl">Initial Release: First Role (Cypress, Jun 2012)</text>
+              </g>
+
+              <!-- Segment 3: H -->
+              <g class="pns-seg" data-pns="3">
+                <rect x="328" y="14" width="92" height="36" rx="2" />
+                <text x="374" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)" class="pns-code">H</text>
+                <path d="M374 50 V84 H394" />
+                <text x="400" y="88" font-size="11" font-weight="600" fill="var(--ink)" class="pns-lbl">Revision: Rev. H (AIEQU Mobility, Nov 2026)</text>
+              </g>
+
+              <!-- Segment 4: BLR -->
+              <g class="pns-seg" data-pns="4">
+                <rect x="448" y="14" width="118" height="36" rx="2" />
+                <text x="507" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)" class="pns-code">BLR</text>
+                <path d="M507 50 V66 H527" />
+                <text x="533" y="70" font-size="11" font-weight="600" fill="var(--ink)" class="pns-lbl">Package: Bengaluru, India</text>
+              </g>
+
+              <!-- Segment 5: E -->
+              <g class="pns-seg" data-pns="5">
+                <rect x="594" y="14" width="92" height="36" rx="2" />
+                <text x="640" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)" class="pns-code">E</text>
+                <path d="M640 50 V58" />
+                <text x="640" y="148" text-anchor="middle" font-size="10.5" fill="var(--muted)" class="pns-lbl">Grade: Embedded</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="pns-legend">
+            <div class="pns-item active" data-pns="1">
+              <strong>RRS &middot; Family</strong>
+              <span>Rahul Raj Sharma, Embedded Engineering Leader</span>
+            </div>
+            <div class="pns-item" data-pns="2">
+              <strong>2012 &middot; Series</strong>
+              <span>Year of initial career release (B.E. RNSIT &rarr; Cypress)</span>
+            </div>
+            <div class="pns-item" data-pns="3">
+              <strong>H &middot; Revision</strong>
+              <span>8th career revision (Rev. A through Rev. H)</span>
+            </div>
+            <div class="pns-item" data-pns="4">
+              <strong>BLR &middot; Base</strong>
+              <span>Bengaluru, Karnataka, India (On-site)</span>
+            </div>
+            <div class="pns-item" data-pns="5">
+              <strong>E &middot; Grade</strong>
+              <span>E = Embedded Lead &middot; P = Product &middot; S = Silicon</span>
+            </div>
+          </div>
+        </div>
+        <span class="code">2012 PN01</span>
+
+        <h2>About This Document</h2>
+        <p>This site is laid out like an analog datasheet, with a schematic of my career as its typical application. These are the kinds of document I have read and written since my first job. RRS-2012 is not a real part number. It is my initials and the year I started work.</p>
+      </section>
+
+    </main>
+
+    <footer class="foot">
+      <span>For more information, <a href="https://www.linkedin.com/in/rahulrajsharma/" target="_blank" rel="noopener noreferrer">message me on LinkedIn</a>. &copy; 2026 Rahul Raj Sharma</span>
+      <span class="foot-rev"><span>Rev. H</span><b id="page-num">1</b></span>
+    </footer>
+  </div>
+
+  <script>
+    const PAGES = {
+      front:   { num: 1, title: 'RRS-2012 — Rahul Raj Sharma' },
+      specs:   { num: 2, title: 'Characteristics — RRS-2012' },
+      journey: { num: 3, title: 'Parts and History — RRS-2012' },
+      writing: { num: 4, title: 'Related Documents — RRS-2012' },
+      contact: { num: 5, title: 'Order Information — RRS-2012' }
+    };
+
+    const PROBES = {
+      U1:   { ref: 'U1 · CYPRESS SEMICONDUCTOR', text: 'Applications & Senior System Engineer (2012–2016) — PSoC 3/4/5, CY4502 EVK, monitors, docks, AN87391.', target: 'journey', anchor: 'part-U1', cta: 'Read U1A/U1B Notes' },
+      U2:   { ref: 'U2 · TEXAS INSTRUMENTS', text: 'Applications Engineer, USB Type-C & PD (2016–2019) — First single-port USB-C PD power bank, TPS65987 guidelines.', target: 'journey', anchor: 'part-U2', cta: 'Read U2 Notes' },
+      TP1:  { ref: 'TP1 · PATENT', text: 'Patent granted from Texas Instruments USB Type-C / Power Delivery design work.', target: 'journey', anchor: 'part-U2', cta: 'View TI Design Work' },
+      U3:   { ref: 'U3 · IIM AHMEDABAD', text: 'MBA (2019–2020) — Product strategy, technology management and general management.', target: 'journey', anchor: 'part-U3', cta: 'View Qualifications' },
+      U4:   { ref: 'U4 · GENPACT', text: 'Assistant Vice President (2020–2023) — Owned strategy, roadmap & delivery for enterprise SaaS products.', target: 'journey', anchor: 'part-U4', cta: 'Read U4 Notes' },
+      U5:   { ref: 'U5 · INFINEON TECHNOLOGIES', text: 'Product Marketing Manager & Principal Engineer (2023–2026) — Launched OPTIGA™ Trust M MTR for Matter.', target: 'journey', anchor: 'part-U5', cta: 'Read U5 Notes' },
+      U6:   { ref: 'U6 · AIEQU MOBILITY', text: 'Director, Embedded Engineering (Nov 2026 to present) — Leading hardware & firmware teams in Bengaluru.', target: 'journey', anchor: 'part-U6', cta: 'Inspect in Parts & History' },
+      J1:   { ref: 'J1 · LINKEDIN', text: 'Direct contact for work, hiring (Firmware Engineer SDE 3 in Bengaluru), and technical introductions.', target: 'contact', anchor: null, cta: 'Go to Order Information' },
+      DOCS: { ref: 'DOC_BUS · RELATED DOCUMENTS', text: 'Application notes (AN87391, TPS65987), Electronics For You PSoC 4 tutorial, and Beehiiv essays.', target: 'writing', anchor: null, cta: 'Open Related Documents' }
+    };
+
+    let currentProbe = PROBES.U6;
+
+    function showPage(key, anchorId) {
+      if (!PAGES[key]) key = 'front';
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      document.getElementById('view-' + key).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.getAttribute('data-tab') === key));
+      });
+
+      const meta = PAGES[key];
+      document.getElementById('page-num').textContent = String(meta.num);
+      document.title = meta.title;
+
+      if (anchorId) {
+        setTimeout(() => {
+          const el = document.getElementById(anchorId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function selectProbe(partKey) {
+      const p = PROBES[partKey];
+      if (!p) return;
+      currentProbe = p;
+      document.getElementById('probe-ref').textContent = p.ref;
+      document.getElementById('probe-text').textContent = p.text;
+      document.getElementById('probe-btn').textContent = p.cta + ' →';
+      document.querySelectorAll('.sch-node').forEach(n => {
+        n.classList.toggle('selected', n.getAttribute('data-part') === partKey);
+      });
+    }
+
+    function selectPin(pinNum) {
+      document.querySelectorAll('.pin-svg-group').forEach(g => {
+        g.classList.toggle('active', g.getAttribute('data-pin') === String(pinNum));
+      });
+      document.querySelectorAll('.pinf-item').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-pin') === String(pinNum));
+      });
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-btn').textContent = dark ? 'Paper Mode' : 'Dark Lab';
+      try { localStorage.setItem('rrs2012-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme init
+      let dark = false;
+      try { dark = localStorage.getItem('rrs2012-theme') === 'dark'; } catch (e) {}
+      applyTheme(dark);
+
+      document.getElementById('theme-btn').addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+      document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+      // Tab buttons & internal links
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          showPage(tab);
+        });
+      });
+      document.querySelectorAll('[data-go]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showPage(link.getAttribute('data-go'));
+        });
+      });
+
+      // Interactive schematic nodes
+      document.querySelectorAll('.sch-node').forEach(node => {
+        node.addEventListener('click', () => selectProbe(node.getAttribute('data-part')));
+        node.addEventListener('mouseenter', () => selectProbe(node.getAttribute('data-part')));
+      });
+      document.getElementById('probe-btn').addEventListener('click', () => {
+        if (currentProbe) showPage(currentProbe.target, currentProbe.anchor);
+      });
+
+      // Interactive timing diagram rows
+      document.querySelectorAll('.tm-row').forEach(row => {
+        const activate = () => {
+          document.querySelectorAll('.tm-row').forEach(r => r.classList.remove('active'));
+          row.classList.add('active');
+          document.getElementById('tm-readout').textContent = row.getAttribute('data-tm');
+        };
+        row.addEventListener('mouseenter', activate);
+        row.addEventListener('click', activate);
+      });
+
+      // Interactive Part Numbering Scheme
+      function selectPns(idx) {
+        document.querySelectorAll('.pns-seg, .pns-item').forEach(el => {
+          el.classList.toggle('active', el.getAttribute('data-pns') === String(idx));
+        });
+      }
+      document.querySelectorAll('.pns-seg, .pns-item').forEach(el => {
+        const idx = el.getAttribute('data-pns');
+        el.addEventListener('mouseenter', () => selectPns(idx));
+        el.addEventListener('click', () => selectPns(idx));
+      });
+
+      // Interactive 8-lead pinout
+      document.querySelectorAll('.pin-svg-group, .pinf-item').forEach(el => {
+        const pin = el.getAttribute('data-pin');
+        el.addEventListener('mouseenter', () => selectPin(pin));
+        el.addEventListener('click', () => selectPin(pin));
+      });
+    });
+  </script>
+</body>
+</html>
